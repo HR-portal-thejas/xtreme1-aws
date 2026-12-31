@@ -6,6 +6,7 @@ on:
     paths:
       - "backend/**"
       - "frontend/**"
+      - "deploy/nginx/**"
       - ".github/workflows/build-push-ecr.yml"
 
 permissions:
@@ -39,7 +40,7 @@ jobs:
           context: ./backend
           platforms: linux/amd64
           push: true
-          tags: ${{ steps.login-ecr.outputs.registry }}/xtreme1-aws-backend:build-${{ github.run_number }}-${{ github.run_attempt }}
+          tags: ${{ steps.login-ecr.outputs.registry }}/xtreme1-aws-backend:backend-build-${{ github.run_number }}-${{ github.run_attempt }}
 
       - name: Build and push frontend
         uses: docker/build-push-action@v7
@@ -47,4 +48,12 @@ jobs:
           context: ./frontend
           platforms: linux/amd64
           push: true
-          tags: ${{ steps.login-ecr.outputs.registry }}/xtreme1-aws-frontend:build-${{ github.run_number }}-${{ github.run_attempt }}
+          tags: ${{ steps.login-ecr.outputs.registry }}/xtreme1-aws-frontend:frontend-build-${{ github.run_number }}-${{ github.run_attempt }}
+          
+      - name: Build and push Nginx proxy
+        uses: docker/build-push-action@v7
+        with:
+          context: ./deploy/nginx
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.login-ecr.outputs.registry }}/xtreme1-aws-nginx:build-${{ github.run_number }}-${{ github.run_attempt }}    
