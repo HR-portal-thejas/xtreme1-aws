@@ -39,7 +39,7 @@ jobs:
           context: ./backend
           platforms: linux/amd64
           push: true
-          tags: ${{ steps.login-ecr.outputs.registry }}/xtreme1-aws-backend:${{ github.sha }}
+          tags: ${{ steps.login-ecr.outputs.registry }}/xtreme1-aws-backend:build-${{ github.run_number }}-${{ github.run_attempt }}
 
       - name: Build and push frontend
         uses: docker/build-push-action@v7
@@ -47,4 +47,4 @@ jobs:
           context: ./frontend
           platforms: linux/amd64
           push: true
-          tags: ${{ steps.login-ecr.outputs.registry }}/xtreme1-aws-frontend:${{ github.sha }}
+          tags: ${{ steps.login-ecr.outputs.registry }}/xtreme1-aws-frontend:build-${{ github.run_number }}-${{ github.run_attempt }}
