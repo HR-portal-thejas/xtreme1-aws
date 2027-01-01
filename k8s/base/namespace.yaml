@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: xtreme1-prod
+  labels:
+    app.kubernetes.io/part-of: xtreme1
+    environment: production
