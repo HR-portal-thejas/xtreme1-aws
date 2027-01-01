@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: xtreme1-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/HR-portal-thejas/xtreme1-aws.git
+    targetRevision: main
+    path: k8s/overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: xtreme1-prod
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
