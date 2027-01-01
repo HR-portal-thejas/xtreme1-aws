@@ -4,3 +4,4 @@ resources:
   - namespace.yaml
   - configmap.yaml
   - workloads.yaml
+  - secrets-provider.yaml
