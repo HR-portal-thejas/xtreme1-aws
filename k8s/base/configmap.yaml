@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: xtreme1-config
+  namespace: xtreme1-prod
+data:
+  SPRING_DATASOURCE_URL: "jdbc:mysql://xtreme1-prod-mysql.cveyowee6ohd.ap-south-1.rds.amazonaws.com:3306/xtreme1"
+  SPRING_REDIS_HOST: "redis"
+  SPRING_REDIS_PORT: "6379"
+  MINIO_ENDPOINT: "http://minio:9000/"
+  MINIO_BUCKETNAME: "xtreme1"
